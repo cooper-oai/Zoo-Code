@@ -9,7 +9,7 @@ import {
 } from "@roo-code/types"
 
 import { ApiHandlerOptions } from "../../shared/api"
-import { getZooCodeBaseUrl } from "../../services/zoo-code-auth"
+import { getCachedZooCodeToken, getZooCodeBaseUrl } from "../../services/zoo-code-auth"
 import { Package } from "../../shared/package"
 
 import { ApiStream } from "../transform/stream"
@@ -29,10 +29,11 @@ export class ZooGatewayHandler extends RouterProvider implements SingleCompletio
 	constructor(options: ApiHandlerOptions) {
 		const baseURL = options.zooGatewayBaseUrl ?? `${getZooCodeBaseUrl()}/api/gateway/v1`
 
-		// Fail fast with a clear message instead of waiting for a 401.
-		// The token is set automatically by handleZooCodeCallback() after the user
-		// authenticates via the "Sign in with Zoo Code" flow in the extension.
-		if (!options.zooSessionToken) {
+		// Prefer the profile-persisted token; fall back to the secret-storage cache so
+		// requests work when the user is signed in but the profile hasn't been seeded yet
+		// (e.g. auth callback arrived before any webview instance was open).
+		const sessionToken = options.zooSessionToken || getCachedZooCodeToken()
+		if (!sessionToken) {
 			throw new Error("Zoo Gateway requires authentication. Please sign in to Zoo Code first.")
 		}
 
@@ -51,7 +52,7 @@ export class ZooGatewayHandler extends RouterProvider implements SingleCompletio
 			},
 			name: "zoo-gateway",
 			baseURL,
-			apiKey: options.zooSessionToken,
+			apiKey: sessionToken,
 			modelId: options.zooGatewayModelId,
 			defaultModelId: zooGatewayDefaultModelId,
 			defaultModelInfo: zooGatewayDefaultModelInfo,
