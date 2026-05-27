@@ -40,13 +40,18 @@ go—and, importantly, where they don't.
   We retain telemetry only as long as needed for product analytics and debugging.
   Telemetry does **not** collect your code or AI prompts, and you can opt out at
   any time through the settings.
-- **Zoo Code Observability (Authenticated Subscribers Only):** If you sign in to
-  Zoo Code and have an active subscription, Zoo Code will send LLM usage
-  telemetry to the Zoo Code backend (zoocode.dev). This includes task ID, AI
-  provider name, model name, token counts (input/output/cache), and estimated
-  cost. This data is linked to your authenticated Zoo Code account. You can stop
-  this collection at any time by signing out via the Zoo Code badge in the chat
-  area.
+- **Zoo Code Observability (All Authenticated Users):** If you sign in to
+  Zoo Code, Zoo Code will send LLM usage telemetry to the Zoo Code backend
+  (zoocode.dev). This includes task ID, AI provider name, model name, token
+  counts (input/output/cache), and estimated cost. This data is linked to your
+  authenticated Zoo Code account and is retained for up to 90 days as
+  metadata-only API request logs, as described in the
+  [zoocode.dev Privacy Policy](https://www.zoocode.dev/legal/privacy). Free
+  plan users can view their telemetry in the dashboard for the most recent 7
+  days; Pro and higher plan users can view the full 90-day window. You can
+  stop this collection at any time by signing out via the Zoo Code badge in
+  the chat area, and you may request deletion of your data at any time per
+  the privacy policy.
 - **Marketplace Requests**: When you browse or search the Marketplace for Model
   Configuration Profiles (MCPs) or Custom Modes, Zoo Code makes a secure API
   call to Zoo Code's backend servers to retrieve listing information. These
